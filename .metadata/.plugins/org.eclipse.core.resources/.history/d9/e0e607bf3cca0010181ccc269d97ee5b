@@ -1,0 +1,27 @@
+public String execute() {
+    Session session = new HibernateUtil().getSession();
+    session.beginTransaction();
+
+    try {
+        AgendaDAO dao = new AgendaDAO(session);
+        Agenda agendaAtual = dao.retorna(agenda.getIdAgenda());
+
+        agendaAtual.setClientes(new Clientes(idCliente));
+        agendaAtual.setProfissional(new Profissional(idProfissional));
+        agendaAtual.setServico(new Servico(idServico));
+        agendaAtual.setData(agenda.getData());
+        agendaAtual.setHora(agenda.getHora());
+        agendaAtual.setStatus(agenda.getStatus());
+
+        dao.atualiza(agendaAtual);
+        session.getTransaction().commit();
+
+        return SUCCESS;
+    } catch (Exception e) {
+        session.getTransaction().rollback();
+        e.printStackTrace();
+        return ERROR;
+    } finally {
+        session.close();
+    }
+}

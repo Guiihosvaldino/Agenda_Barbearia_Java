@@ -1,0 +1,33 @@
+package br.com.struts.model;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+public class HibernateUtil {
+
+    private static SessionFactory sessionFactory;
+
+    static {
+        try {
+            Configuration cfg = new Configuration().configure(); // carrega hibernate.cfg.xml
+
+            // adiciona as classes anotadas
+            cfg.addAnnotatedClass(Agenda.class);
+            cfg.addAnnotatedClass(Profissional.class);
+            cfg.addAnnotatedClass(Clientes.class);
+            cfg.addAnnotatedClass(Servico.class);
+            cfg.addAnnotatedClass(Usuario.class);
+
+            sessionFactory = cfg.buildSessionFactory();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Erro ao criar SessionFactory: " + e.getMessage());
+        }
+    }
+
+    public static Session getSession() {
+        return sessionFactory.openSession();
+    }
+}

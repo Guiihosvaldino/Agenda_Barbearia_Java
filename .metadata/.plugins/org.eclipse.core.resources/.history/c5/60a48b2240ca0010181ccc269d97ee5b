@@ -1,0 +1,89 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<%@ taglib prefix="s" uri="/struts-tags" %>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="ISO-8859-1">
+<title>Cadastro de Profissional</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        color: #333;
+    }
+
+    h3 {
+        color: blue;
+        text-align: center;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 60%;
+        margin: 0 auto;
+    }
+
+    td {
+        padding: 8px 10px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"], input[type="reset"] {
+        padding: 6px 12px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .actions {
+        text-align: right;
+    }
+
+    a {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: blue;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<h3>Cadastro de Profissional</h3>
+<hr>
+
+<form action="adicionaProfissional" method="post">
+    <table>
+        <tr>
+            <td>Nome do Profissional:</td>
+            <td><input type="text" name="profissional.nome" maxlength="50" required></td>
+        </tr>
+        <tr>
+            <td>Especialidade:</td>
+            <td><input type="text" name="profissional.especialidade" maxlength="50" required></td>
+        </tr>
+        <tr>
+            <td colspan="2" class="actions">
+                <input type="submit" value="Salvar">
+                <input type="reset" value="Limpar">
+            </td>
+        </tr>
+    </table>
+</form>
+
+<hr>
+<a href="profissional_lista.jsp">Voltar à lista de profissionais</a>
+
+</body>
+</html>

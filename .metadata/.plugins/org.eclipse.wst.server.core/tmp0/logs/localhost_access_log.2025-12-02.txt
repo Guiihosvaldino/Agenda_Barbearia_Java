@@ -1,0 +1,8 @@
+127.0.0.1 - - [02/Dec/2025:13:36:31 -0300] "GET / HTTP/1.1" 404 752
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/agenda_adiciona.jsp HTTP/1.1" 200 6805
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/bootstrap/js/bootstrap.min.js HTTP/1.1" 200 31819
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/bootstrap/css/bootstrap.min.css HTTP/1.1" 200 109518
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/bootstrap/img/barbearia.png HTTP/1.1" 200 2395
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/bootstrap/js/jquery.min.js HTTP/1.1" 200 93639
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/bootstrap/css/bootstrap-theme.min.css HTTP/1.1" 200 18860
+0:0:0:0:0:0:0:1 - - [02/Dec/2025:13:36:36 -0300] "GET /AulaStruts/bootstrap/fonts/glyphicons-halflings-regular.woff HTTP/1.1" 200 23320

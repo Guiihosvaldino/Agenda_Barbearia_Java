@@ -1,0 +1,5 @@
+127.0.0.1 - - [26/Aug/2025:21:18:15 -0300] "GET / HTTP/1.1" 404 752
+0:0:0:0:0:0:0:1 - - [26/Aug/2025:21:18:18 -0300] "GET /AulaJdbc/cadUsuario.html HTTP/1.1" 200 294
+0:0:0:0:0:0:0:1 - - [26/Aug/2025:21:18:19 -0300] "GET /favicon.ico HTTP/1.1" 404 763
+0:0:0:0:0:0:0:1 - - [26/Aug/2025:21:18:59 -0300] "GET /AulaJdbc/AdicionaUsuario?txtNome=Benedito&txtSenha=123456 HTTP/1.1" 200 20
+0:0:0:0:0:0:0:1 - - [26/Aug/2025:21:21:03 -0300] "GET /AulaJdbc/AdicionaUsuario?txtNome=Benedito&txtSenha=123456 HTTP/1.1" 200 53

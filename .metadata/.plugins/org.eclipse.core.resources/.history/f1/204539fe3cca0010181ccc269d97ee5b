@@ -1,0 +1,96 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<%@ taglib prefix="s" uri="/struts-tags" %>
+
+<%@ page import="br.com.struts.model.AgendaDAO, br.com.struts.model.Agenda, br.com.struts.model.Clientes, br.com.struts.model.Profissional, br.com.struts.model.Servico, br.com.struts.model.HibernateUtil, java.util.List, org.hibernate.Session" %>
+
+<%
+    // Captura o idAgenda da URL
+    String idAgendaParam = request.getParameter("idAgenda");
+    int idAgenda = (idAgendaParam != null && !idAgendaParam.isEmpty()) ? Integer.parseInt(idAgendaParam) : 0;
+
+    // Abre uma sessão Hibernate
+    Session sessionH = new HibernateUtil().getSession();
+    sessionH.beginTransaction();
+
+    // Carrega a agenda
+    AgendaDAO agendaDAO = new AgendaDAO(sessionH);
+    Agenda agenda = agendaDAO.retorna(idAgenda);
+
+    // Carrega listas de clientes, profissionais e serviços
+    List<Clientes> listaClientes = new br.com.struts.model.ClientesDAO(sessionH).listaClientes();
+    List<Profissional> listaProfissionais = new br.com.struts.model.ProfissionalDAO(sessionH).listaProfissional();
+    List<Servico> listaServicos = new br.com.struts.model.ServicoDAO(sessionH).listaServicos();
+
+    sessionH.getTransaction().commit();
+    sessionH.close();
+%>
+
+<h3 style="color:blue;">Atualiza Agenda</h3>
+<hr>
+
+<s:form action="agendaAtualiza" method="post">
+    <!-- ID da agenda -->
+    <s:hidden name="idAgenda" value="<%= agenda.getIdAgenda() %>" />
+
+    <!-- Cliente -->
+    <label>Cliente:</label>
+    <select name="idClientes" required>
+        <option value="">Selecione o cliente</option>
+        <%
+            for (Clientes c : listaClientes) {
+                String selected = (agenda.getClientes() != null && c.getIdClientes().equals(agenda.getClientes().getIdClientes())) ? "selected" : "";
+        %>
+            <option value="<%= c.getIdClientes() %>" <%= selected %>><%= c.getNome() %></option>
+        <%
+            }
+        %>
+    </select>
+
+    <!-- Profissional -->
+    <label>Profissional:</label>
+    <select name="idProfissional" required>
+        <option value="">Selecione o profissional</option>
+        <%
+            for (Profissional p : listaProfissionais) {
+                String selected = (agenda.getProfissional() != null && p.getIdProfissional().equals(agenda.getProfissional().getIdProfissional())) ? "selected" : "";
+        %>
+            <option value="<%= p.getIdProfissional() %>" <%= selected %>><%= p.getNome() %></option>
+        <%
+            }
+        %>
+    </select>
+
+    <!-- Serviço -->
+    <label>Serviço:</label>
+    <select name="idServico" required>
+        <option value="">Selecione o serviço</option>
+        <%
+            for (Servico s : listaServicos) {
+                String selected = (agenda.getServico() != null && s.getIdServico().equals(agenda.getServico().getIdServico())) ? "selected" : "";
+        %>
+            <option value="<%= s.getIdServico() %>" <%= selected %>><%= s.getNomeServico() %></option>
+        <%
+            }
+        %>
+    </select>
+
+    <!-- Data -->
+    <label>Data:</label>
+    <input type="date" name="data" value="<%= agenda.getData() %>" required />
+
+    <!-- Hora -->
+    <label>Hora:</label>
+    <input type="time" name="hora" value="<%= agenda.getHora() %>" required />
+
+    <!-- Status -->
+    <label>Status:</label>
+    <select name="status" required>
+        <option value="PENDENTE" <%= "PENDENTE".equals(agenda.getStatus()) ? "selected" : "" %>>Pendente</option>
+        <option value="CONFIRMADO" <%= "CONFIRMADO".equals(agenda.getStatus()) ? "selected" : "" %>>Confirmado</option>
+        <option value="CANCELADO" <%= "CANCELADO".equals(agenda.getStatus()) ? "selected" : "" %>>Cancelado</option>
+    </select>
+
+    <br/><br/>
+    <input type="submit" value="Salvar" />
+</s:form>

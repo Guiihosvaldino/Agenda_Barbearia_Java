@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<decorators defaultdir="/decorators">
+  <decorator name="principal" page="menu.jsp">
+   <pattern>/*</pattern>
+  </decorator>
+
+	<excludes>
+		<pattern>/login*</pattern>
+		<pattern>/*?exclude*</pattern>
+	</excludes>
+</decorators>

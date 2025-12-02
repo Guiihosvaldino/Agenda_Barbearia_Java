@@ -1,0 +1,9 @@
+127.0.0.1 - - [09/Sep/2025:19:21:27 -0300] "GET / HTTP/1.1" 404 752
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:19:21:28 -0300] "GET /AulaStruts/CadCliente.jsp HTTP/1.1" 200 964
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:19:21:29 -0300] "GET /favicon.ico HTTP/1.1" 404 763
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:19:28:46 -0300] "GET /AulaStruts/adicionaCliente?cliente.nome=Fernanda&cliente.cpf=01938457793&cliente.sexo=F&cliente.dataNasc=2025%2F09%2F01 HTTP/1.1" 200 399
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:19:28:51 -0300] "GET /AulaStruts/index.jsp HTTP/1.1" 404 740
+127.0.0.1 - - [09/Sep/2025:21:29:07 -0300] "GET / HTTP/1.1" 404 752
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:21:29:09 -0300] "GET /AulaStruts/perfil_adiciona.jsp HTTP/1.1" 200 791
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:21:29:26 -0300] "GET /AulaStruts/adicionaPerfil?perfil.perfil=adimn&perfil.descricao=adi HTTP/1.1" 200 399
+0:0:0:0:0:0:0:1 - - [09/Sep/2025:21:29:57 -0300] "GET /AulaStruts/adicionaPerfil?perfil.perfil=admin&perfil.descricao=Administrador+do+Sistema HTTP/1.1" 200 399

@@ -1,0 +1,71 @@
+<%@ taglib prefix="s" uri="/struts-tags" %>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Atualiza Agenda</title>
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<h3 class="text-primary">Atualiza Agenda</h3>
+<hr>
+
+<s:form action="agendaAtualiza" method="post">
+
+    <s:hidden name="idAgenda" value="%{agenda.idAgenda}" />
+
+    <div class="form-group">
+        <label>Cliente:</label>
+        <s:select name="idCliente"
+                  list="listaClientes"
+                  listKey="idClientes"
+                  listValue="nome"
+                  value="%{agenda.clientes.idClientes}"
+                  headerKey=""
+                  headerValue="Selecione o cliente"/>
+    </div>
+
+    <div class="form-group">
+        <label>Profissional:</label>
+        <s:select name="idProfissional"
+                  list="listaProfissionais"
+                  listKey="idProfissional"
+                  listValue="nome"
+                  value="%{agenda.profissional.idProfissional}"
+                  headerKey=""
+                  headerValue="Selecione o profissional"/>
+    </div>
+
+    <div class="form-group">
+        <label>Serviço:</label>
+        <s:select name="idServico"
+                  list="listaServicos"
+                  listKey="idServico"
+                  listValue="nomeServico"
+                  value="%{agenda.servico.idServico}"
+                  headerKey=""
+                  headerValue="Selecione o serviço"/>
+    </div>
+
+    <div class="form-group">
+        <label>Data:</label>
+        <s:textfield name="agenda.data" value="%{agenda.data}" />
+    </div>
+
+    <div class="form-group">
+        <label>Hora:</label>
+        <s:textfield name="agenda.hora" value="%{agenda.hora}" />
+    </div>
+
+    <div class="form-group">
+        <label>Status:</label>
+        <s:select name="agenda.status"
+                  list="#{'PENDENTE':'Pendente','CONFIRMADO':'Confirmado','CANCELADO':'Cancelado'}"
+                  value="%{agenda.status}" />
+    </div>
+
+    <s:submit value="Salvar" cssClass="btn btn-primary"/>
+</s:form>
+
+</body>
+</html>

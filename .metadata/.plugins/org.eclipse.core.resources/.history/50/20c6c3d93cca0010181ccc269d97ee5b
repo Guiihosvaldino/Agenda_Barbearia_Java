@@ -1,0 +1,43 @@
+package br.com.struts.action;
+
+import com.opensymphony.xwork2.ActionSupport;
+import br.com.struts.model.*;
+import org.hibernate.Session;
+import java.util.List;
+
+public class AgendaAtualizaAction extends ActionSupport {
+
+    private static final long serialVersionUID = 1L;
+
+    private Integer idAgenda;
+    private Agenda agenda;
+    private List<Clientes> listaClientes;
+    private List<Profissional> listaProfissionais;
+    private List<Servico> listaServicos;
+
+    public String execute() {
+        Session session = new HibernateUtil().getSession();
+        session.beginTransaction();
+
+        AgendaDAO agendaDAO = new AgendaDAO(session);
+        agenda = agendaDAO.retorna(idAgenda);
+
+        listaClientes = new ClientesDAO(session).listaClientes();
+        listaProfissionais = new ProfissionalDAO(session).listaProfissional();
+        listaServicos = new ServicoDAO(session).listaServicos();
+
+        session.getTransaction().commit();
+        session.close();
+
+        return SUCCESS;
+    }
+
+    // getters e setters
+    public Integer getIdAgenda() { return idAgenda; }
+    public void setIdAgenda(Integer idAgenda) { this.idAgenda = idAgenda; }
+
+    public Agenda getAgenda() { return agenda; }
+    public List<Clientes> getListaClientes() { return listaClientes; }
+    public List<Profissional> getListaProfissionais() { return listaProfissionais; }
+    public List<Servico> getListaServicos() { return listaServicos; }
+}

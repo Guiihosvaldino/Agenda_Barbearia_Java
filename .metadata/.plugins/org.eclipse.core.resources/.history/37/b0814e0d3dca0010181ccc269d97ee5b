@@ -1,0 +1,32 @@
+<s:hidden name="idAgenda" value="%{agenda.idAgenda}" />
+
+<s:select name="idCliente" 
+          list="listaClientes" 
+          listKey="idClientes" 
+          listValue="nome" 
+          value="%{agenda.clientes.idClientes}" 
+          headerKey="" 
+          headerValue="Selecione o cliente" />
+
+<s:select name="idProfissional" 
+          list="listaProfissionais" 
+          listKey="idProfissional" 
+          listValue="nome" 
+          value="%{agenda.profissional.idProfissional}" 
+          headerKey="" 
+          headerValue="Selecione o profissional" />
+
+<s:select name="idServico" 
+          list="listaServicos" 
+          listKey="idServico" 
+          listValue="nomeServico" 
+          value="%{agenda.servico.idServico}" 
+          headerKey="" 
+          headerValue="Selecione o serviço" />
+
+<s:textfield name="data" value="%{agenda.data}" />
+<s:textfield name="hora" value="%{agenda.hora}" />
+
+<s:select name="status" 
+          list="#{'PENDENTE':'Pendente','CONFIRMADO':'Confirmado','CANCELADO':'Cancelado'}" 
+          value="%{agenda.status}" />

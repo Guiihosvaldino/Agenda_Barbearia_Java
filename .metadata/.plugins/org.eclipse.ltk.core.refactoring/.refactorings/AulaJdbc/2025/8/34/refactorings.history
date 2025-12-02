@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;AulaJdbc/src/main/webapp/login.html&apos; to &apos;cadUsuario.html&apos;" description="Rename resource &apos;login.html&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/webapp/login.html" name="cadUsuario.html" stamp="1755649528956" updateReferences="true"/>
+</session>

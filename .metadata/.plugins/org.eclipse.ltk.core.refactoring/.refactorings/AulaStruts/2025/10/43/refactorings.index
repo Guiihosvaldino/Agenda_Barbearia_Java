@@ -1,0 +1,17 @@
+1761077186830	Rename type 'PerfilAction'
+1761077377303	Rename type 'PerfilDAO'
+1761077652401	Delete element
+1761077721714	Rename type 'Perfil'
+1761077775067	Rename type 'UsuarioAction'
+1761077931013	Rename type 'Usuario'
+1761077961633	Rename type 'UsuarioDAO'
+1761078456348	Rename type 'VendedorAction'
+1761078533967	Rename type 'Vendedor'
+1761078552422	Rename type 'VendedorDAO'
+1761087136323	Copy compilation unit
+1761087167084	Copy compilation unit
+1761087173801	Delete element
+1761087182274	Delete element
+1761087191908	Rename type 'Profissional2'
+1761087200769	Rename type 'Agenda2'
+1761091157895	Rename resource 'usuario_deleta.jsp'

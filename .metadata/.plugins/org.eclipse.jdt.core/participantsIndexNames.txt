@@ -1,0 +1,13 @@
+INDEX VERSION 1.131
+C:\WorkspaceWeb2\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2940771710.index
+\AulaStruts\src\main\java
+C:\WorkspaceWeb2\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2945489557.index
+\AulaStruts\src\main\java
+C:\WorkspaceWeb2\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\534734899.index
+\AulaStruts\src\main\java
+C:\WorkspaceWeb2\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1875457779.index
+\AulaStruts\src\main\java
+C:\WorkspaceWeb2\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\802336260.index
+\AulaStruts\src\main\java
+C:\WorkspaceWeb2\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2026186508.index
+\AulaStruts\src\main\java

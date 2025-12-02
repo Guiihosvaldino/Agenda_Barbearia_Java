@@ -1,0 +1,84 @@
+<%@ taglib prefix="s" uri="/struts-tags" %>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Adicionar Agenda</title>
+<style>
+    body { font-family: Arial, sans-serif; }
+    .form-container { width: 450px; margin: 20px auto; }
+    h3 { color: blue; text-align: center; }
+    .form-row { margin-bottom: 12px; display: flex; flex-direction: column; }
+    label { font-weight: bold; margin-bottom: 5px; }
+    input[type="text"], input[type="date"], input[type="time"], select { padding: 6px; font-size: 14px; }
+    .actions { text-align: right; margin-top: 15px; }
+    .actions input { padding: 6px 10px; cursor: pointer; margin-left: 5px; }
+</style>
+</head>
+<body>
+
+<h3>Adicionar Agenda</h3>
+<hr>
+
+<s:form action="agenda_adiciona" method="post" cssClass="form-container">
+
+    <div class="form-row">
+        <label>Cliente:</label>
+        <s:select name="idClientes" 
+                  list="listaClientes" 
+                  listKey="idClientes" 
+                  listValue="nome" 
+                  headerKey="" 
+                  headerValue="Selecione o cliente" 
+                  required="true"/>
+    </div>
+
+    <div class="form-row">
+        <label>Profissional:</label>
+        <s:select name="idProfissional" 
+                  list="listaProfissionais" 
+                  listKey="idProfissional" 
+                  listValue="nome" 
+                  headerKey="" 
+                  headerValue="Selecione o profissional" 
+                  required="true"/>
+    </div>
+
+    <div class="form-row">
+        <label>Serviço:</label>
+        <s:select name="idServico" 
+                  list="listaServicos" 
+                  listKey="idServico" 
+                  listValue="nomeServico" 
+                  headerKey="" 
+                  headerValue="Selecione o serviço" 
+                  required="true"/>
+    </div>
+
+    <div class="form-row">
+        <label>Data:</label>
+        <s:textfield name="data" type="date" required="true"/>
+    </div>
+
+    <div class="form-row">
+        <label>Hora:</label>
+        <s:textfield name="hora" type="time" required="true"/>
+    </div>
+
+    <div class="form-row">
+        <label>Status:</label>
+        <s:select name="status" 
+                  list="#{'PENDENTE':'Pendente','CONFIRMADO':'Confirmado','CANCELADO':'Cancelado'}" 
+                  required="true"/>
+    </div>
+
+    <div class="actions">
+        <s:submit value="Salvar"/>
+        <s:reset value="Limpar"/>
+        <a href="agenda_consulta"><input type="button" value="Voltar para Agenda"></a>
+    </div>
+
+</s:form>
+
+</body>
+</html>

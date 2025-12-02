@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="javax.servlet.http.HttpServlet"/>
+    <fullyQualifiedTypeName name="br.com.aula.model.Usuario"/>
+    <fullyQualifiedTypeName name="java.sql.Connection"/>
+    <fullyQualifiedTypeName name="java.sql.PreparedStatement"/>
+    <fullyQualifiedTypeName name="br.com.aula.model.UsuarioDAO"/>
+    <fullyQualifiedTypeName name="java.sql.SQLException"/>
+    <fullyQualifiedTypeName name="javax.persistence.Id"/>
+    <fullyQualifiedTypeName name="br.com.struts.model.Vendedor"/>
+    <fullyQualifiedTypeName name="br.com.struts.model.Clientes"/>
+    <fullyQualifiedTypeName name="com.mysql.cj.Query"/>
+</qualifiedTypeNameHistroy>

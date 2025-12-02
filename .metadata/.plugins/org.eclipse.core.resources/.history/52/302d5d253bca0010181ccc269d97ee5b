@@ -1,0 +1,54 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@ taglib prefix="s" uri="/struts-tags" %>
+
+<%@ page import="br.com.struts.model.AgendaDAO, br.com.struts.model.Agenda, br.com.struts.model.Clientes, br.com.struts.model.Profissional, br.com.struts.model.Servico, br.com.struts.model.HibernateUtil, java.util.List, org.hibernate.Session" %>
+
+<%
+    String idAgendaParam = request.getParameter("idAgenda");
+    int idAgenda = (idAgendaParam != null && !idAgendaParam.isEmpty()) ? Integer.parseInt(idAgendaParam) : 0;
+
+    Session session = new HibernateUtil().getSession();
+    session.beginTransaction();
+
+    AgendaDAO dao = new AgendaDAO(session);
+    Agenda agenda = dao.retorna(idAgenda);
+
+    List<Clientes> listaClientes = new br.com.struts.model.ClientesDAO(session).listaClientes();
+    List<Profissional> listaProfissionais = new br.com.struts.model.ProfissionalDAO(session).listaProfissional();
+    List<Servico> listaServicos = new br.com.struts.model.ServicoDAO(session).listaServicos();
+
+    session.getTransaction().commit();
+    session.close();
+%>
+
+<h3 style="color:blue;">Atualiza Agenda</h3>
+<hr>
+
+<s:form action="agendaAtualiza" method="post">
+    <s:hidden name="idAgenda" value="<%= agenda.getIdAgenda() %>" />
+
+    <label>Cliente:</label>
+    <s:select name="idClientes" list="#listaClientes" listKey="idClientes" listValue="nome" value="<%= agenda.getClientes().getIdClientes() %>" headerKey="" headerValue="Selecione o cliente" />
+
+    <label>Profissional:</label>
+    <s:select name="idProfissional" list="#listaProfissionais" listKey="idProfissional" listValue="nome" value="<%= agenda.getProfissional().getIdProfissional() %>" headerKey="" headerValue="Selecione o profissional" />
+
+    <label>Serviço:</label>
+    <s:select name="idServico" list="#listaServicos" listKey="idServico" listValue="nomeServico" value="<%= agenda.getServico().getIdServico() %>" headerKey="" headerValue="Selecione o serviço" />
+
+    <label>Data:</label>
+    <s:textfield name="data" value="<%= agenda.getData() %>" />
+
+    <label>Hora:</label>
+    <s:textfield name="hora" value="<%= agenda.getHora() %>" />
+
+    <label>Status:</label>
+    <s:select name="status">
+        <s:option value="PENDENTE" selected="<%= "PENDENTE".equals(agenda.getStatus()) %>">Pendente</s:option>
+        <s:option value="CONFIRMADO" selected="<%= "CONFIRMADO".equals(agenda.getStatus()) %>">Confirmado</s:option>
+        <s:option value="CANCELADO" selected="<%= "CANCELADO".equals(agenda.getStatus()) %>">Cancelado</s:option>
+    </s:select>
+
+    <br/><br/>
+    <s:submit value="Salvar" />
+</s:form>
